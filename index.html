@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R.o.M.E. — Remnants of Middle-earth</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1e7d0;--bg2:#e6d8b8;--ink:#2a2118;--muted:#5d4e3a;--gold:#8a6a1f;--line:#b99c5a;--card:#f8f0dc;--hero:#2a2118;--herotxt:#f1e7d0;--el:#2f6b3a;--dw:#9a4a1e;--men:#3b5f8a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12110e;--bg2:#1a1813;--ink:#ece1c4;--muted:#b3a583;--gold:#d4af37;--line:#5a4a22;--card:#1d1a14;--hero:#0b0a08;--herotxt:#ece1c4;--el:#5fb36e;--dw:#d9824a;--men:#7fa6d6}}
+:root[data-theme="dark"]{--bg:#12110e;--bg2:#1a1813;--ink:#ece1c4;--muted:#b3a583;--gold:#d4af37;--line:#5a4a22;--card:#1d1a14;--hero:#0b0a08;--herotxt:#ece1c4;--el:#5fb36e;--dw:#d9824a;--men:#7fa6d6}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.6}
+h1,h2,h3,.cin{font-family:Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.06em}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;background:var(--hero);color:var(--herotxt);flex-wrap:wrap}
+nav b{color:#d4af37;font-family:Cinzel,Georgia,serif;letter-spacing:.2em}
+nav a{color:var(--herotxt);text-decoration:none;margin-left:18px;font-size:16px}
+nav a:hover{color:#d4af37}
+.hero{background:radial-gradient(ellipse at 50% 0,#4a3a14 0,var(--hero) 70%);color:var(--herotxt);text-align:center;padding:50px 24px 80px}
+.banner{height:380px;width:auto;margin:0 auto 14px;display:block;filter:drop-shadow(0 6px 14px #000a)}
+.hero h1{font-size:clamp(40px,9vw,80px);margin:0;color:#d4af37;letter-spacing:.2em;padding-left:.2em}
+.hero p.sub{font-family:Cinzel,Georgia,serif;font-size:clamp(14px,2.6vw,20px);letter-spacing:.25em;margin:6px 0 20px}
+.hero p.mot{max-width:620px;margin:0 auto 28px;font-style:italic;font-size:22px}
+.btn{display:inline-block;background:#d4af37;color:#1b1608;font-family:Cinzel,Georgia,serif;padding:12px 28px;border:0;border-radius:3px;text-decoration:none;cursor:pointer;font-size:15px;letter-spacing:.12em;font-weight:700}
+.btn:hover{background:#e8c85a}
+section{padding:64px 24px;max-width:1040px;margin:0 auto}
+h2{text-align:center;color:var(--gold);font-size:30px;margin:0 0 8px}
+.rule{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 32px}
+.lead{max-width:720px;margin:0 auto;text-align:center;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px}
+.card h3{margin:0 0 6px;color:var(--gold);font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:17px}
+.band{background:var(--bg2);max-width:none}
+.band>div{max-width:1040px;margin:0 auto}
+.fac{border-top:5px solid var(--c);text-align:center}
+.fac svg{width:44px;height:62px;stroke:var(--c);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;border:2px solid var(--c);border-radius:3px;padding:8px}
+.fac h3{color:var(--c);font-size:24px;margin-top:10px}
+.fac .seat{color:var(--muted);font-size:16px;margin-bottom:12px}
+.fac ol{list-style:none;margin:0;padding:0;text-align:left}
+.fac li{padding:9px 0 9px 14px;border-left:2px solid var(--c);margin-left:10px;position:relative}
+.fac li:before{content:"";position:absolute;left:-6px;top:17px;width:10px;height:10px;background:var(--c);border-radius:50%}
+.fac li b{font-family:Cinzel,Georgia,serif;font-size:15px;letter-spacing:.08em}
+.fac li i{display:block;font-size:14px;color:var(--muted)}
+.fac li.top b{font-size:17px}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;text-align:center}
+.seats .card h3{font-size:20px}
+form{max-width:480px;margin:0 auto;display:grid;gap:12px}
+input,select{font:inherit;padding:11px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:3px;width:100%}
+#msg{text-align:center;color:var(--gold);min-height:28px;margin-top:14px;font-style:italic}
+.oath{max-width:640px;margin:0 auto;text-align:center;font-size:21px;font-style:italic;line-height:1.8}.oath p{margin:0 0 14px}.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:26px;font-size:17px;font-style:normal}.sig{height:320px;width:auto;display:block;margin:0 auto 22px;stroke:var(--ink);fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}textarea{font:inherit;width:100%;min-height:90px;padding:11px 12px;margin:6px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:3px}
+fieldset.card{margin:14px 0}legend{font-family:Cinzel,Georgia,serif;color:var(--gold);font-size:15px;padding:0 6px}
+.opt{display:block;padding:6px 4px;cursor:pointer}.opt input{width:auto;margin:0 6px 0 0;padding:0}
+.btn.sm{padding:7px 14px;font-size:12px;margin:3px 6px 3px 0}.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.msg{text-align:center;color:var(--gold);font-style:italic;min-height:24px}.muted{color:var(--muted);font-size:16px;margin:2px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row select,.row input{width:auto}.ai{border-left:3px solid var(--gold);padding:4px 10px;font-size:16px}
+.wrap{max-width:640px;margin:0 auto}
+footer{text-align:center;padding:30px 24px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<nav>
+  <b>R.o.M.E.</b>
+  <div><a href="#about">About</a><a href="#sigil">Sigil</a><a href="#seats">The Three Seats</a><a href="#factions">Factions</a><a href="#oath">Oath</a><a href="#join">Join</a><a href="#portal">Portal</a></div>
+</nav>
+
+<header class="hero">
+  <svg class="banner" viewBox="0 0 260 480" aria-label="Banner of R.o.M.E.">
+    <defs>
+      <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d77a"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#8a6a1f"/></linearGradient>
+      <linearGradient id="fb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d8085"/><stop offset=".5" stop-color="#9a9da2"/><stop offset="1" stop-color="#6f7277"/></linearGradient>
+      <linearGradient id="l1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fa35a"/><stop offset="1" stop-color="#24502a"/></linearGradient>
+      <pattern id="ht" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-opacity=".14" stroke-width="1"/></pattern>
+    </defs>
+    <path d="M26 24H234V382L130 262L26 382Z" fill="url(#fb)"/>
+    <path d="M26 24H234V382L130 262L26 382Z" fill="url(#ht)" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M37 36H223V360L130 250L37 360Z" fill="none" stroke="#33353a" stroke-opacity=".55" stroke-width="1.5"/>
+    <rect x="121" y="262" width="18" height="212" fill="url(#gd)" stroke="#6b5416" stroke-width="2"/>
+    <rect x="10" y="10" width="240" height="14" rx="7" fill="url(#gd)" stroke="#6b5416" stroke-width="2"/>
+    <circle cx="10" cy="17" r="8" fill="url(#gd)" stroke="#6b5416" stroke-width="2"/><circle cx="250" cy="17" r="8" fill="url(#gd)" stroke="#6b5416" stroke-width="2"/>
+    <ellipse cx="130" cy="139" rx="62" ry="76" fill="none" stroke="#2a211c" stroke-width="10"/>
+    <ellipse cx="130" cy="139" rx="59" ry="73" fill="none" stroke="#6a5646" stroke-width="1.5" stroke-opacity=".6"/>
+    <path d="M130 69V98M104 80Q118 90 124 102M156 80Q142 90 136 102" fill="none" stroke="#2a211c" stroke-width="4" stroke-linecap="round"/>
+    <g stroke-linecap="round"><path d="M58 45L185 196M204 50L62 200" stroke="#4a2a12" stroke-width="9"/><path d="M58 45L185 196M204 50L62 200" stroke="#8a5a30" stroke-width="5"/></g>
+    <g transform="translate(58 45) rotate(230)"><path d="M0 0L8 -7L28 0L8 7Z" fill="#2b2118" stroke="#0e0e0e" stroke-width="1.5"/><path d="M6 0H24" stroke="#777" stroke-width="1"/></g>
+    <g transform="translate(202 52) rotate(43)"><rect x="-24" y="-10" width="46" height="20" rx="2" fill="#2b2118" stroke="#0e0e0e" stroke-width="1.5"/><path d="M-20 -4H18" stroke="#777" stroke-width="1.5"/></g>
+    <path d="M130 239C112 215 104 185 104 150C86 150 70 138 72 124C74 106 100 92 120 98C126 100 130 106 130 106C130 106 134 100 140 98C160 92 188 106 190 124C192 138 176 150 158 150C158 185 148 215 130 239Z" fill="url(#l1)" stroke="#16341a" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M130 236V108M130 210L110 192M130 210L150 192M130 185L106 164M130 185L154 164M130 160L90 134M130 160L170 134M130 132L104 112M130 132L156 112" fill="none" stroke="#12301a" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".85"/>
+    <rect x="104" y="28" width="52" height="38" fill="none" stroke="#1c1c1c" stroke-width="2.5"/>
+    <g fill="none" stroke="#1c1c1c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M130 62V34M121 43L130 34L139 43"/>
+      <path d="M84 227V270M84 227L94 237L84 248L94 260L84 270"/>
+      <path d="M160 227V270M176 229V266M160 237L176 249M160 249L176 261"/>
+      <path d="M107 249H136"/>
+    </g>
+  </svg>
+  <h1>R.o.M.E.</h1>
+  <p class="sub">REMNANTS OF MIDDLE-EARTH</p>
+  <p class="mot">“Three peoples, one fellowship. The age of legends has passed, but its light still lives in those who carry it forward.”</p>
+  <a class="btn" href="#join">SEEK THE FELLOWSHIP</a>
+</header>
+
+<section id="about">
+  <h2>An Order Beyond the Ages</h2><div class="rule"></div>
+  <p class="lead">R.o.M.E. is a worldwide fraternal order for lovers of Middle-earth who believe its virtues—courage, loyalty, humility, and hope—belong in this world too. Members join one of three factions, each following the traditions of its people: the Galadhrim (Elves of Lothlórien), the Dwarves, or the Men. Together we gather, study the lore, and serve our communities.</p>
+</section>
+
+<section class="band" id="sigil">
+  <h2>The Sigil of the Three</h2><div class="rule"></div>
+  <svg class="sig" viewBox="0 0 184 290" aria-label="Sigil of R.o.M.E.">
+    <path d="M92 8V274M64 51L92 8L124 50M87 260L92 274L96 261M67 176H109"/>
+    <path d="M38 109L32 271M38 109L65.5 139L35.5 175L67 212L32 271"/>
+    <path d="M124 114L131 248Q128 246 127 240M145 129L162 250M126 152L152 177M128 182L157 204"/>
+  </svg>
+  <p class="lead">Three runes bound as one mark. The rune of the Men stands on the left, the Dwarves’ great arrow rises through the center with its crossbar, and the rune of the Galadhrim stands on the right. This is the sigil of R.o.M.E.</p>
+</section>
+
+<section id="seats"><div>
+  <h2>The Three Seats</h2><div class="rule"></div>
+  <p class="lead" style="margin-bottom:26px">The Order is governed by three leaders, one from each faction, who rule together.</p>
+  <div class="seats">
+    <div class="card" style="border-top:5px solid var(--el)"><h3 style="color:var(--el)">The Lore Lord</h3><p>Leader of the Galadhrim</p></div>
+    <div class="card" style="border-top:5px solid var(--dw)"><h3 style="color:var(--dw)">The King</h3><p>Leader of the Dwarves</p></div>
+    <div class="card" style="border-top:5px solid var(--men)"><h3 style="color:var(--men)">The Captain</h3><p>Leader of the Men</p></div>
+  </div>
+</div></section>
+
+<section id="factions">
+  <h2>Chains of Command</h2><div class="rule"></div>
+  <p class="lead" style="margin-bottom:28px">Each faction has its own ladder of ranks. Every rank except the leader’s seat is held at two levels: <b>Apprentice</b> and <b>Senior</b>.</p>
+  <div class="grid">
+    <div class="card fac" style="--c:var(--el)">
+      <svg viewBox="0 0 28 40"><path d="M8 4V36M20 4V36M8 16L20 23"/></svg>
+      <h3>The Galadhrim</h3><div class="seat">Elves of Lothlórien · lore and wisdom</div>
+      <ol>
+        <li class="top"><b>Lore Lord</b><i>Sole seat</i></li>
+        <li><b>Lore Master</b><i>Apprentice · Senior</i></li>
+        <li><b>Ranger</b><i>Apprentice · Senior</i></li>
+        <li><b>Soldier</b><i>Apprentice · Senior</i></li>
+        <li><b>Gatherer</b><i>Apprentice · Senior</i></li>
+      </ol>
+    </div>
+    <div class="card fac" style="--c:var(--dw)">
+      <svg viewBox="0 0 28 40"><path d="M14 36V4M7 12L14 4L21 12"/></svg>
+      <h3>The Dwarves</h3><div class="seat">Faction of craft and stone</div>
+      <ol>
+        <li class="top"><b>King</b><i>Sole seat</i></li>
+        <li><b>Prince</b><i>Apprentice · Senior</i></li>
+        <li><b>Soldier</b><i>Apprentice · Senior</i></li>
+        <li><b>Craftsman</b><i>Apprentice · Senior</i></li>
+        <li><b>Miner</b><i>Apprentice · Senior</i></li>
+      </ol>
+    </div>
+    <div class="card fac" style="--c:var(--men)">
+      <svg viewBox="0 0 28 40"><path d="M8 4V36M8 4L20 13L8 20L20 28L8 36"/></svg>
+      <h3>The Men</h3><div class="seat">Faction of courage and the road</div>
+      <ol>
+        <li class="top"><b>Captain</b><i>Sole seat</i></li>
+        <li><b>Lieutenant</b><i>Apprentice · Senior</i></li>
+        <li><b>Rider</b><i>Apprentice · Senior</i></li>
+        <li><b>Guard</b><i>Apprentice · Senior</i></li>
+        <li><b>Rohirrim</b><i>Apprentice · Senior</i></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div>
+  <h2>Our Tenets</h2><div class="rule"></div>
+  <div class="grid">
+    <div class="card"><h3>Fellowship</h3><p>No one walks the road alone. Every member is a companion, whatever their faction.</p></div>
+    <div class="card"><h3>Courage</h3><p>Small hands can change great things, in ordinary days as well as epic ones.</p></div>
+    <div class="card"><h3>Stewardship</h3><p>We tend the land, the lore, and the people entrusted to us.</p></div>
+    <div class="card"><h3>Hope</h3><p>Even in the longest night, we keep a light burning for the dawn.</p></div>
+  </div>
+</div></section>
+
+<section id="oath">
+  <h2>The Oath of the Remnant</h2><div class="rule"></div>
+  <div class="oath">
+    <p>I stand among the Remnants of Middle-earth.<br>I will keep faith with my fellows, in the light and in the shadow.</p>
+    <p>I will guard the lore, the land, and the weak,<br>and I will not turn from the road when it grows dark.</p>
+    <p>I will honor the Galadhrim for their wisdom, the Dwarves for their craft, and the Men for their courage.</p>
+    <p>I will serve with humility, speak with truth, and keep hope when others lose it.<br>So I swear, as an Apprentice today, and as a Senior in time, until the last light fails.</p>
+  </div>
+  <div class="pl">
+    <div class="card" style="border-top:5px solid var(--el)"><h3 style="color:var(--el)">Galadhrim</h3><p>“By star and leaf, I will keep the lore.”</p></div>
+    <div class="card" style="border-top:5px solid var(--dw)"><h3 style="color:var(--dw)">Dwarves</h3><p>“By hammer and stone, I will keep the craft.”</p></div>
+    <div class="card" style="border-top:5px solid var(--men)"><h3 style="color:var(--men)">Men</h3><p>“By blade and banner, I will keep the watch.”</p></div>
+  </div>
+</section>
+
+<section class="band" id="join"><div class="wrap">
+  <h2>Seek Admission</h2><div class="rule"></div>
+  <p class="lead" style="margin-bottom:20px">Answer honestly. There are no right answers, and your guild is revealed only when a leader approves you.</p>
+  <div id="apply"><p class="lead">Loading the trial…</p></div>
+  <div class="card" style="margin-top:26px"><h3 style="color:var(--gold);margin:0 0 8px;font-size:17px">Already applied?</h3>
+   <input id="cd" type="text" placeholder="Your application code"><button class="btn sm" id="ck" type="button">CHECK STATUS</button><p id="cs" class="msg"></p></div>
+</div></section>
+
+<section id="portal"><div class="wrap">
+  <h2>Leaders’ Portal</h2><div class="rule"></div>
+  <div id="pbox"></div>
+</div></section>
+
+<footer>R.o.M.E. · Remnants of Middle-earth · A fan-created fellowship, not affiliated with the Tolkien Estate or any rights holders.</footer>
+
+<script>
+(function(){
+var $=function(x){return document.querySelector(x);};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+async function api(p,b){var o={credentials:'same-origin',headers:{'Content-Type':'application/json'}};if(b!==undefined){o.method='POST';o.body=JSON.stringify(b);}var r=await fetch(p,o),j={};try{j=await r.json();}catch(e){}if(!r.ok)throw new Error(j.error||'Something went wrong.');return j;}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function input(l,v,type,ph){var w=el('div');if(l)w.append(el('label','muted',l));var i=document.createElement('input');i.type=type||'text';i.value=v||'';if(ph)i.placeholder=ph;w.append(i);w.i=i;return w;}
+var draft={name:'',loc:'',why:'',ans:{}};
+async function loadQuiz(){var box=$('#apply'),qs;
+ try{qs=(await api('/api/quiz')).q;}catch(e){box.textContent='The admissions trial is unavailable right now.';return;}
+ box.textContent='';
+ var n=input('Your name',''),l=input('Your location (city, region, country)','');
+ n.i.maxLength=80;l.i.maxLength=120;n.i.oninput=function(){draft.name=n.i.value;};l.i.oninput=function(){draft.loc=l.i.value;};box.append(n,l);
+ qs.forEach(function(q,i){var fs=el('fieldset','card');fs.append(el('legend',null,(i+1)+'. '+q.t));
+  shuf(q.o).forEach(function(o){var lb=el('label','opt'),r=document.createElement('input');r.type='radio';r.name=q.id;r.onchange=function(){draft.ans[q.id]=o[0];};lb.append(r,document.createTextNode(o[1]));fs.append(lb);});box.append(fs);});
+ var ta=el('textarea');ta.placeholder='Why do you wish to join?';ta.maxLength=500;ta.oninput=function(){draft.why=ta.value;};
+ var b=el('button','btn','SUBMIT APPLICATION'),m=el('p','msg');b.type='button';
+ b.onclick=async function(){b.disabled=true;m.textContent='Sending…';
+  try{var r=await api('/api/apply',draft);box.textContent='';box.append(el('h3',null,'Application received'),el('p',null,'Your code is '+r.code+'. Keep it safe and use it below to check your status. Your guild is revealed only when you are approved.'));}
+  catch(e){b.disabled=false;m.textContent=e.message;}};
+ box.append(ta,b,m);}
+$('#ck').onclick=async function(){var m=$('#cs');m.textContent='';
+ try{var r=await api('/api/status?code='+encodeURIComponent($('#cd').value.trim()));
+  m.textContent=r.status==='approved'?('Welcome, '+r.name+'. You are admitted to the '+r.faction+'.'):r.status==='declined'?'Your application was not accepted at this time.':'Your application is still awaiting review.';}
+ catch(e){m.textContent=e.message;}};
+var P=$('#pbox');
+function login(){P.textContent='';var i=input('','','password','Portal password'),b=el('button','btn sm','ENTER'),m=el('p','msg');b.type='button';
+ b.onclick=async function(){try{await api('/api/admin/login',{pw:i.i.value});i.i.value='';dash();}catch(e){m.textContent=e.message;}};
+ i.i.onkeydown=function(e){if(e.key==='Enter')b.click();};P.append(i,b,m);}
+function sel(opts,v){var s=document.createElement('select');opts.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];s.append(e);});s.value=v;return s;}
+function settings(s){var c=el('div','card');c.append(el('h3',null,'AI connection'));
+ var pv=sel([['anthropic','Anthropic (Claude)'],['openai','OpenAI or compatible']],s.provider),md=input('Model name',s.model,'text','e.g. claude-haiku-5-5'),bs=input('Base URL (OpenAI-compatible only)',s.base),
+ ky=input('API key',' ','password',s.hasKey?'Saved. Enter a new key to replace it':'Paste your API key'),au=document.createElement('input'),th=input('Auto-approve at confidence of',String(s.threshold),'number'),
+ sv=el('button','btn sm','SAVE'),ts=el('button','btn sm alt','TEST CONNECTION'),m=el('p','msg');ky.i.value='';au.type='checkbox';au.checked=s.auto;sv.type=ts.type='button';
+ var al=el('label','opt');al.append(au,document.createTextNode('Let the AI approve clear-cut applications on its own (never when it raises a flag or disagrees with the test)'));
+ c.append(el('label','muted','Provider'),pv,md,bs,ky,al,th,sv,ts,m);
+ sv.onclick=async function(){try{await api('/api/admin/settings',{provider:pv.value,model:md.i.value,base:bs.i.value,key:ky.i.value,auto:au.checked,threshold:th.i.value});ky.i.value='';m.textContent='Saved.';}catch(e){m.textContent=e.message;}};
+ ts.onclick=async function(){m.textContent='Testing…';try{await api('/api/admin/test',{});m.textContent='Connection works.';}catch(e){m.textContent=e.message;}};
+ return c;}
+async function queue(box){box.textContent='';var apps=await api('/api/admin/apps');
+ box.append(el('h3',null,'Applications ('+apps.filter(function(a){return a.status==='pending';}).length+' pending)'));
+ if(!apps.length)box.append(el('p','muted','No applications yet.'));
+ apps.sort(function(x,y){return y.at-x.at;}).forEach(function(a){var c=el('div','card'),t=a.tally;
+  c.append(el('h3',null,a.name+' — '+a.loc),el('p','muted',new Date(a.at).toLocaleDateString()+' · '+a.status+(a.faction?' ('+a.faction+')':'')));
+  if(a.why)c.append(el('p',null,'“'+a.why+'”'));
+  c.append(el('p','muted','Test: Galadhrim '+t.E+' · Dwarves '+t.D+' · Men '+t.M));
+  if(a.ai)c.append(el('p','ai','AI: '+a.ai.faction+' ('+a.ai.confidence+'%). '+a.ai.summary+(a.ai.flags.length?' Flags: '+a.ai.flags.join('; '):'')));
+  if(a.err)c.append(el('p','muted','AI error: '+a.err));
+  var row=el('div','row'),f=sel([['Galadhrim','Galadhrim'],['Dwarves','Dwarves'],['Men','Men']],(a.ai&&a.ai.faction)||a.faction||'Galadhrim'),
+  b1=el('button','btn sm','APPROVE'),b2=el('button','btn sm alt','DECLINE'),b3=el('button','btn sm alt','RUN AI REVIEW');b1.type=b2.type=b3.type='button';
+  b1.onclick=async function(){await api('/api/admin/decide',{id:a.id,status:'approved',faction:f.value});queue(box);};
+  b2.onclick=async function(){await api('/api/admin/decide',{id:a.id,status:'declined'});queue(box);};
+  b3.onclick=async function(){b3.disabled=true;try{await api('/api/admin/review',{id:a.id});}catch(e){}queue(box);};
+  row.append(f,b1,b2,b3);c.append(row);box.append(c);});}
+async function dash(){P.textContent='';var lo=el('button','btn sm alt','LOG OUT');lo.type='button';lo.onclick=async function(){await api('/api/admin/logout',{});login();};
+ var q=el('div');P.append(lo,settings(await api('/api/admin/settings')),q);await queue(q);}
+loadQuiz();api('/api/admin/apps').then(dash,login);
+})();
+</script>
+</body>
+</html>
